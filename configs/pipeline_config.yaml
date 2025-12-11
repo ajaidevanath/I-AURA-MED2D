@@ -1,0 +1,44 @@
+# I-AURA-MED2D Pipeline Configuration
+
+# Agent configurations
+agents:
+  segmentation:
+    model_path: null  # Path to IMIS-Bench checkpoint
+    device: "cuda"  # or "cpu"
+    image_size: 1024
+    confidence_threshold: 0.5
+  
+  router:
+    router_type: "simple"  # "simple" or "neural"
+    model_path: null  # Path to trained router model (if neural)
+    device: "cuda"
+  
+  report:
+    device: "cuda"
+    rrg_path: "models/rrg/default"  # Path to RRG model (downloaded)
+    s4m_path: null  # Path to S4M model
+    biomedgpt_path: null  # Path to BiomedGPT model for report generation
+  
+  reasoning:
+    biomedgpt_path: null  # Path to fine-tuned BiomedGPT (null = try HuggingFace first)
+    device: "cuda"
+    max_tokens: 512
+  
+  validation:
+    umls_enabled: true
+    snomed_enabled: true
+    radgraph_enabled: true
+    umls_path: null  # Path to UMLS data
+    snomed_path: null  # Path to SNOMED CT data
+
+# Pipeline settings
+pipeline:
+  enable_reasoning: true
+  enable_validation: true
+  default_modality: "unknown"
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/pipeline.log"
+
